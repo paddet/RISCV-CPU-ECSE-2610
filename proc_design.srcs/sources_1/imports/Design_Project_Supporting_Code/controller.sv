@@ -16,7 +16,7 @@ module controller (
     input  logic [2:0] funct3,
     input  logic       funct7b5,
     input  logic       Zero,
-    output logic [1:0] ImmSrc,
+    output logic [2:0] ImmSrc,
     output logic [1:0] ALUSrcA, ALUSrcB,
     output logic [1:0] ResultSrc,
     output logic       AdrSrc,
@@ -177,18 +177,19 @@ endmodule
 
 module instrdec (
     input  logic [6:0] op,
-    output logic [1:0] ImmSrc
+    output logic [2:0] ImmSrc
 );
 
     always_comb
         case (op)
-            7'b0110011: ImmSrc = 2'bxx;     // R-type: no immediate
-            7'b0010011: ImmSrc = 2'b00;     // I-type ALU
-            7'b0000011: ImmSrc = 2'b00;     // lw
-            7'b0100011: ImmSrc = 2'b01;     // sw
-            7'b1100011: ImmSrc = 2'b10;     // beq
-            7'b1101111: ImmSrc = 2'b11;     // jal
-            default:    ImmSrc = 2'bxx;     // instruction not implemented
+            7'b0110011: ImmSrc = 3'bxxx;     // R-type: no immediate
+            7'b0010011: ImmSrc = 3'b000;     // I-type ALU
+            7'b0000011: ImmSrc = 3'b000;     // lw
+            7'b0100011: ImmSrc = 3'b001;     // sw
+            7'b1100011: ImmSrc = 3'b010;     // beq
+            7'b1101111: ImmSrc = 3'b011;     // jal
+            7'b0110111: ImmSrc = 3'b100;     // lui
+            default:    ImmSrc = 3'bxxx;     // instruction not implemented
         endcase
 
 endmodule
