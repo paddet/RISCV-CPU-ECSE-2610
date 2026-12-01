@@ -1,6 +1,4 @@
 Time resolution is 1 ps
-WARNING: File controller.tv referenced from process on /home/theo/code/RISCV-CPU-ECSE-2610/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/controller_tb.sv at line 63 cannot be opened for reading. Please ensure that this file is available in the current working directory or parent directory of xsim.dir location specified via -xsimdir switch.
-1 vectors completed with 0 errors.
-FAIL: controller.tv was not found or is empty.
-$finish called at time : 25 ns : File "/home/theo/code/RISCV-CPU-ECSE-2610/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/controller_tb.sv" Line 145
-INFO: xsimkernel Simulation Memory Usage: 351412 KB (Peak: 416948 KB), Simulation CPU Usage: 1570 ms
+ok seen
+PASS: Simulation succeeded. Wrote 25 to address 100 in clock cycle 13.
+$finish called at time : 145 ns : File "/home/theo/code/RISCV-CPU-ECSE-2610/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/riscv_tb.sv" Line 68
