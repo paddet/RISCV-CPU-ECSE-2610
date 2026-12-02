@@ -2,3 +2,4 @@ Time resolution is 1 ps
 ok seen
 PASS: Simulation succeeded. Wrote 25 to address 100 in clock cycle 33.
 $finish called at time : 345 ns : File "/home/theo/code/RISCV-CPU-ECSE-2610/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/riscv_tb.sv" Line 68
+INFO: xsimkernel Simulation Memory Usage: 351428 KB (Peak: 416964 KB), Simulation CPU Usage: 1600 ms
