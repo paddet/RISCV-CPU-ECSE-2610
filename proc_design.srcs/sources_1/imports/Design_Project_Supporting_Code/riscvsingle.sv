@@ -71,7 +71,8 @@ module riscvsingle (
 );
 
     logic       ALUSrc, RegWrite, Jump, Zero, PCSrc;
-    logic [1:0] ResultSrc, ImmSrc;
+    logic [1:0] ResultSrc;
+    logic [2:0] ImmSrc;
     logic [2:0] ALUControl;
 
     lcontroller c (
@@ -117,7 +118,7 @@ module lcontroller (
     output logic       MemWrite,
     output logic       PCSrc, ALUSrc,
     output logic       RegWrite, Jump,
-    output logic [1:0] ImmSrc,
+    output logic [2:0] ImmSrc,
     output logic [2:0] ALUControl
 );
 
@@ -154,11 +155,11 @@ module maindec (
     output logic       MemWrite,
     output logic       Branch, ALUSrc,
     output logic       RegWrite, Jump,
-    output logic [1:0] ImmSrc,
+    output logic [2:0] ImmSrc,
     output logic [1:0] ALUOp
 );
 
-    logic [10:0] controls;
+    logic [11:0] controls;
 
     assign {RegWrite, ImmSrc, ALUSrc, MemWrite,
             ResultSrc, Branch, ALUOp, Jump} = controls;
@@ -168,13 +169,16 @@ module maindec (
     always_comb
         case (op)
             // RegWrite_ImmSrc_ALUSrc_MemWrite_ResultSrc_Branch_ALUOp_Jump
-            7'b0000011: controls = 11'b1_00_1_0_01_0_00_0;              // lw
-            7'b0100011: controls = 11'b0_01_1_1_xx_0_00_0;              // sw
-            7'b0110011: controls = 11'b1_xx_0_0_00_0_10_0;              // R-type
-            7'b1100011: controls = 11'b0_10_0_0_xx_1_01_0;              // beq
-            7'b0010011: controls = 11'b1_00_1_0_00_0_10_0;              // I-type ALU
-            7'b1101111: controls = 11'b1_11_x_0_10_0_xx_1;              // jal
-            default:    controls = 11'bx_xx_x_x_xx_x_xx_x;              // instruction not implemented
+            7'b0000011: controls = 12'b1_000_1_0_01_0_00_0;              // lw
+            7'b0100011: controls = 12'b0_001_1_1_xx_0_00_0;              // sw
+            7'b0110011: controls = 12'b1_xxx_0_0_00_0_10_0;              // R-type
+            7'b1100011: controls = 12'b0_010_0_0_xx_1_01_0;              // beq / bge
+            7'b0010011: controls = 12'b1_000_1_0_00_0_10_0;              // I-type ALU
+            7'b1101111: controls = 12'b1_011_x_0_10_0_xx_1;              // jal
+            
+            // part c
+            7'b0110111: controls = 12'b1_100_1_0_11_0_00_0;              //lui            
+            default:    controls = 12'bx_xxx_x_x_xx_x_xx_x;              // instruction not implemented
         endcase
 
 endmodule
@@ -193,13 +197,18 @@ module aludec (
     always_comb
         case (ALUOp)
             2'b00:   ALUControl = 3'b000;                   // add: lw, sw
-            2'b01:   ALUControl = 3'b001;                   // subtract: beq
+            2'b01:   case (funct3)
+                        3'b000:  ALUControl = 3'b001;        // beq
+                        3'b101:  ALUControl = 3'b101;        // bge
+                     endcase
+            //2'b01:   ALUControl = 3'b001;                   // subtract: beq
             default: case (funct3)                          // R-type or I-type ALU
                          3'b000:  if (RtypeSub) ALUControl = 3'b001;    // sub
                                   else          ALUControl = 3'b000;    // add, addi
                          3'b010:  ALUControl = 3'b101;      // slt, slti
                          3'b110:  ALUControl = 3'b011;      // or, ori
                          3'b111:  ALUControl = 3'b010;      // and, andi
+                         3'b101:  ALUControl = 3'b101;      // bge
                          default: ALUControl = 3'bxxx;      // not implemented
                      endcase
         endcase
@@ -211,7 +220,7 @@ module datapath (
     input  logic [1:0]  ResultSrc,
     input  logic        PCSrc, ALUSrc,
     input  logic        RegWrite,
-    input  logic [1:0]  ImmSrc,
+    input  logic [2:0]  ImmSrc,
     input  logic [2:0]  ALUControl,
     output logic        Zero,
     output logic [31:0] PC,
@@ -253,6 +262,7 @@ module datapath (
     // ALU and result selection
     mux2 #(32) srcbmux (.d0(WriteData), .d1(ImmExt), .s(ALUSrc), .y(SrcB));
     alu        alu     (.a(SrcA), .b(SrcB), .alucontrol(ALUControl), .result(ALUResult), .zero(Zero));
-    mux3 #(32) resultmux (.d0(ALUResult), .d1(ReadData), .d2(PCPlus4), .s(ResultSrc), .y(Result));
+    mux4 #(32) resultmux (.d0(ALUResult), .d1(ReadData), .d2(PCPlus4), .d3(ImmExt), .s(ResultSrc), .y(Result));
+    
 
 endmodule
