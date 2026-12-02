@@ -25,7 +25,7 @@ module alu (
 
     assign condinvb = (alucontrol[0] == 1) ? (~b + 1) : b;
     assign sum      = a + condinvb;
-    assign overflow = (~alucontrol[1]) & (~(alucontrol[0] | b[31] | a[31])) & (a[31] | sum[31]);
+    assign overflow = (a[31] != b[31]) & (sum[31] != a[31]);
 
     always_comb
         case (alucontrol)
