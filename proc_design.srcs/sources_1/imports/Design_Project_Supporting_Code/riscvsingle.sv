@@ -172,13 +172,12 @@ module maindec (
             7'b0000011: controls = 12'b1_000_1_0_01_0_00_0;              // lw
             7'b0100011: controls = 12'b0_001_1_1_xx_0_00_0;              // sw
             7'b0110011: controls = 12'b1_xxx_0_0_00_0_10_0;              // R-type
-            7'b1100011: controls = 12'b0_010_0_0_xx_1_01_0;              // beq
+            7'b1100011: controls = 12'b0_010_0_0_xx_1_01_0;              // beq / bge
             7'b0010011: controls = 12'b1_000_1_0_00_0_10_0;              // I-type ALU
             7'b1101111: controls = 12'b1_011_x_0_10_0_xx_1;              // jal
             
             // part c
-            7'b0110111: controls = 12'b1_100_1_0_11_0_00_0;              //lui - not complete
-            
+            7'b0110111: controls = 12'b1_100_1_0_11_0_00_0;              //lui            
             default:    controls = 12'bx_xxx_x_x_xx_x_xx_x;              // instruction not implemented
         endcase
 
@@ -198,13 +197,18 @@ module aludec (
     always_comb
         case (ALUOp)
             2'b00:   ALUControl = 3'b000;                   // add: lw, sw
-            2'b01:   ALUControl = 3'b001;                   // subtract: beq
+            2'b01:   case (funct3)
+                        3'b000:  ALUControl = 3'b001;        // beq
+                        3'b101:  ALUControl = 3'b101;        // bge
+                     endcase
+            //2'b01:   ALUControl = 3'b001;                   // subtract: beq
             default: case (funct3)                          // R-type or I-type ALU
                          3'b000:  if (RtypeSub) ALUControl = 3'b001;    // sub
                                   else          ALUControl = 3'b000;    // add, addi
                          3'b010:  ALUControl = 3'b101;      // slt, slti
                          3'b110:  ALUControl = 3'b011;      // or, ori
                          3'b111:  ALUControl = 3'b010;      // and, andi
+                         3'b101:  ALUControl = 3'b101;      // bge
                          default: ALUControl = 3'bxxx;      // not implemented
                      endcase
         endcase
