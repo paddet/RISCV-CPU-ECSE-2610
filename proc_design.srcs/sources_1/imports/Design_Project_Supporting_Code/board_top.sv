@@ -108,7 +108,7 @@ module board_top #(
     );
 
     // ---------------- the processor ----------------
-    top u_top (
+    top top (
         .clk       (cpu_clk),
         .reset     (cpu_rst),
         .WriteData (WriteData),

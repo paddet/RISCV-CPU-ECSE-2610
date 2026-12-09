@@ -1,0 +1,3 @@
+63 vectors completed with 0 errors.
+PASS: the controller matches every test vector.
+$finish called at time : 645 ns : File "/home/ackle/Documents/RPI/CoCoOps ECSE 2610 Liu/multicycle_design/multicycle_design.srcs/sim_1/imports/proc_design/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/controller_tb.sv" Line 145
