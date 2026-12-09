@@ -1,11 +1,4 @@
-<<<<<<< HEAD
-Running: xsim.dir/riscv_tb_behav/xsimk -simmode gui -wdb riscv_tb_behav.wdb -simrunnum 0 -socket 34771
+Running: xsim.dir/riscv_tb_behav/xsimk -simmode gui -wdb riscv_tb_behav.wdb -simrunnum 0 -socket 55133
 Design successfully loaded
-Design Loading Memory Usage: 204160 KB (Peak: 206276 KB)
-Design Loading CPU Usage: 1690 ms
-=======
-Running: xsim.dir/riscv_tb_behav/xsimk -simmode gui -wdb riscv_tb_behav.wdb -simrunnum 0 -socket 38341
-Design successfully loaded
-Design Loading Memory Usage: 204160 KB (Peak: 206276 KB)
-Design Loading CPU Usage: 1550 ms
->>>>>>> 8c735a3d1c76ae143006b12a4f7edda9dfe5b7d1
+Design Loading Memory Usage: 204156 KB (Peak: 206272 KB)
+Design Loading CPU Usage: 1530 ms

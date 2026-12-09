@@ -122,15 +122,126 @@ module datapath (
     output logic [31:0] PC
 );
 
-    // TODO: declare the internal 32-bit signals of Figure 7, such as OldPC, Data, A, ImmExt, SrcA,
-    //       SrcB, ALUResult, ALUOut, and Result.
-    //       Then build Figure 7 from left to right with register, mux2, mux3, regfile, extend, and alu:
-    //       the PC register, enabled by PCWrite, and the address multiplexer
-    //       the instruction register and the OldPC register, both enabled by IRWrite
-    //       the Data register
-    //       the register file, with registers A and WriteData on its two read outputs
-    //       the immediate extension
-    //       the SrcA and SrcB multiplexers, the ALU, and the ALUOut register
-    //       the Result multiplexer
+
+    logic [31:0] OldPC;
+    logic [31:0] Data;
+    logic [31:0] A;
+    logic [31:0] ImmEx;
+    logic [31:0] SrcA;
+    logic [31:0] SrcB;
+    logic [31:0] ALUResult;
+    logic [31:0] ALUOut;
+    logic [31:0] Result;
+    
+    register #(32) PCNextPCRegister (
+        .clk(clk),
+        .rst(reset),
+        .en(PCWrite),
+        .d(PCNext),
+        .q(PC)
+    );
+    
+    mux2 PCAdrMux (
+        .d0(PC),
+        .d1(Result),
+        .s(AdrSrc),
+        .y(Adr)
+    );
+    
+    register #(32) PCOldPCRegister (
+        .clk(clk),
+        .rst(reset),
+        .en(IRWrite),
+        .d(PC),
+        .q(OldPC)
+    );
+    
+    register #(32) PCInstrRegister (
+        .clk(clk),
+        .rst(reset),
+        .en(IRWrite),
+        .d(ReadData),
+        .q(Instr)
+    );
+    
+    register #(32) ReadDataDataRegister (
+        .clk(clk),
+        .rst(reset),
+        .en(1),
+        .d(ReadData),
+        .q(Data)
+    );
+    
+    logic [31:0] rd1IM;
+    logic [31:0] rd2IM;
+    
+    
+    regfile RegisterFile (
+        .clk(clk),
+        .we3(RegWrite),     
+        .a1(Instr[19:15]), 
+        .a2(Instr[24:20]),     
+        .a3(Instr[11:7]),          
+        .wd3(PCNext),  
+        .rd1(rd1IM), 
+        .rd2(rd2IM)   
+    );
+    
+    register #(32) RD1A (
+        .clk(clk),
+        .rst(reset),
+        .en(1'b1),
+        .d(rd1IM),
+        .q(A)
+    );
+    
+    register #(32) RD2WriteData (
+        .clk(clk),
+        .rst(reset),
+        .en(1'b1),
+        .d(rd2IM),
+        .q(WriteData)
+    );
+    
+    
+    mux3 #(32) SrcAMux (
+        .d0(PC),
+        .d1(OldPC),
+        .d2(A),
+        .s(ALUSrcA),
+        .y(SrcA)
+    );
+    
+    mux3 #(32) SrcBMux (
+        .d0(WriteData),
+        .d1(ImmExt),
+        .d2(4),
+        .s(ALUSrcB),
+        .y(SrcA)
+    );
+    
+    alu alu (
+    .a(SrcA), 
+    .b(SrcB),
+    .alucontrol(ALUControl),
+    .result(ALUResult),
+    .zero(Zero)
+    );
+    
+    register #(32) ALUReg (
+        .clk(clk),
+        .rst(reset),
+        .en(1'b1),
+        .d(ALUResult),
+        .q(ALUOut)
+    );
+    
+    mux3 #(32) ResultMux (
+        .d0(ALUOut),
+        .d1(Data),
+        .d2(ALUResult),
+        .s(ResultSrc),
+        .y(Result)
+    );
 
 endmodule
