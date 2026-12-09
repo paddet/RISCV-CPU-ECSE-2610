@@ -25,10 +25,25 @@ module top (
     logic [31:0] ReadData;
 
     // TODO: processor. Instantiate riscvmulti. Its memory address is DataAdr.
-
+    riscvmulti rvmulti (
+        .clk       (clk),
+        .reset     (reset),
+        .MemWrite  (MemWrite),
+        .Adr       (DataAdr),
+        .WriteData (WriteData),
+        .ReadData  (ReadData),
+        .PC        (PC)
+    );
     // TODO: memory. Instantiate mem with 64 words and FILE = "riscvtest.hex".
     //       The one memory holds the program and the data.
-
+    mem #(.WORDS(64), .FILE("riscvtest.hex")) memory (
+        .clk (clk),
+        .we  (MemWrite),
+        .a   (DataAdr),
+        .wd  (WriteData),
+        .rd  (ReadData)
+    );
+    
 endmodule
 
 module riscvmulti (
@@ -42,7 +57,52 @@ module riscvmulti (
     // TODO: declare the signals that run between the controller and the datapath.
     //       Instantiate your controller from Part D. Its op, funct3, and funct7b5 inputs are fields of Instr.
     //       Instantiate the datapath.
-
+    logic [31:0] Instr;
+    logic        Zero;
+    logic [2:0]  ImmSrc;
+    logic [1:0]  ALUSrcA, ALUSrcB, ResultSrc;
+    logic        AdrSrc;
+    logic [2:0]  ALUControl;
+    logic        IRWrite, PCWrite, RegWrite;
+    
+    controller c (
+        .clk        (clk),
+        .reset      (reset),
+        .op         (Instr[6:0]),
+        .funct3     (Instr[14:12]),
+        .funct7b5   (Instr[30]),
+        .Zero       (Zero),
+        .ImmSrc     (ImmSrc),
+        .ALUSrcA    (ALUSrcA),
+        .ALUSrcB    (ALUSrcB),
+        .ResultSrc  (ResultSrc),
+        .AdrSrc     (AdrSrc),
+        .ALUControl (ALUControl),
+        .IRWrite    (IRWrite),
+        .PCWrite    (PCWrite),
+        .RegWrite   (RegWrite),
+        .MemWrite   (MemWrite)
+    );
+    
+     datapath dp (
+        .clk        (clk),
+        .reset      (reset),
+        .ImmSrc     (ImmSrc),
+        .ALUSrcA    (ALUSrcA),
+        .ALUSrcB    (ALUSrcB),
+        .ResultSrc  (ResultSrc),
+        .AdrSrc     (AdrSrc),
+        .ALUControl (ALUControl),
+        .IRWrite    (IRWrite),
+        .PCWrite    (PCWrite),
+        .RegWrite   (RegWrite),
+        .Zero       (Zero),
+        .Instr      (Instr),
+        .Adr        (Adr),
+        .WriteData  (WriteData),
+        .ReadData   (ReadData),
+        .PC         (PC)
+    );
 endmodule
 
 module datapath (
