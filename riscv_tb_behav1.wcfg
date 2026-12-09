@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="riscv_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="riscv_tb" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="344,993 ps"></ZoomStartTime>
+      <ZoomEndTime time="345,002 ps"></ZoomEndTime>
+      <Cursor1Time time="345,000 ps"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="123"></NameColumnWidth>
+      <ValueColumnWidth column_width="100"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="15" />
+   <wvobject type="logic" fp_name="/riscv_tb/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/riscv_tb/reset">
+      <obj_property name="ElementShortName">reset</obj_property>
+      <obj_property name="ObjectShortName">reset</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/WriteData">
+      <obj_property name="ElementShortName">WriteData[31:0]</obj_property>
+      <obj_property name="ObjectShortName">WriteData[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/DataAdr">
+      <obj_property name="ElementShortName">DataAdr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">DataAdr[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/PC">
+      <obj_property name="ElementShortName">PC[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/Instr">
+      <obj_property name="ElementShortName">Instr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">Instr[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/ReadData">
+      <obj_property name="ElementShortName">ReadData[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ReadData[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/riscv_tb/MemWrite">
+      <obj_property name="ElementShortName">MemWrite</obj_property>
+      <obj_property name="ObjectShortName">MemWrite</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/cycles">
+      <obj_property name="ElementShortName">cycles[31:0]</obj_property>
+      <obj_property name="ObjectShortName">cycles[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/riscv_tb/ok_seen">
+      <obj_property name="ElementShortName">ok_seen</obj_property>
+      <obj_property name="ObjectShortName">ok_seen</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/PASS_ADDR">
+      <obj_property name="ElementShortName">PASS_ADDR[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PASS_ADDR[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/PASS_DATA">
+      <obj_property name="ElementShortName">PASS_DATA[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PASS_DATA[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/OK_ADDR">
+      <obj_property name="ElementShortName">OK_ADDR[31:0]</obj_property>
+      <obj_property name="ObjectShortName">OK_ADDR[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/OK_DATA">
+      <obj_property name="ElementShortName">OK_DATA[31:0]</obj_property>
+      <obj_property name="ObjectShortName">OK_DATA[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/riscv_tb/MAX_CYCLES">
+      <obj_property name="ElementShortName">MAX_CYCLES[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MAX_CYCLES[31:0]</obj_property>
+   </wvobject>
+</wave_config>
