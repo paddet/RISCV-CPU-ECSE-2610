@@ -108,10 +108,22 @@ module mainfsm (
             FETCH:    nextstate = DECODE;
             DECODE:   case (op)
                           OP_LW, OP_SW: nextstate = MEMADR;
-                          // TODO: the other four arrows that leave Decode
+                          OP_RTYPE:     nextstate = EXECUTER;
+                          OP_ITYPE:     nextstate = EXECUTEI;
+                          OP_JAL:       nextstate = JAL;
+                          OP_BEQ:       nextstate = BEQ;
                           default:      nextstate = FETCH;      // instruction not implemented
                       endcase
-            // TODO: the next state of each of the other nine states
+            MEMADR:   if (op == OP_LW) nextstate = MEMREAD;
+                      else             nextstate = MEMWRITE;    // sw
+            MEMREAD:  nextstate = MEMWB;
+            MEMWB:    nextstate = FETCH;
+            MEMWRITE: nextstate = FETCH;
+            EXECUTER: nextstate = ALUWB;
+            ALUWB:    nextstate = FETCH;
+            EXECUTEI: nextstate = ALUWB;
+            JAL:      nextstate = ALUWB;
+            BEQ:      nextstate = FETCH;
             default:  nextstate = FETCH;
         endcase
 
@@ -140,7 +152,50 @@ module mainfsm (
                 ALUSrcA   = 2'b01;
                 ALUSrcB   = 2'b01;
             end
-            // TODO: the outputs of the other nine states
+            MEMADR: begin               
+                ALUSrcA   = 2'b10;
+                ALUSrcB   = 2'b01;
+            end
+            MEMREAD: begin              
+                ResultSrc = 2'b00;
+                AdrSrc    = 1'b1;
+            end
+            MEMWB: begin
+                ResultSrc = 2'b01;
+                RegWrite  = 1'b1;
+            end
+            MEMWRITE: begin             
+                ResultSrc = 2'b00;
+                AdrSrc    = 1'b1;
+                MemWrite  = 1'b1;
+            end
+            EXECUTER: begin             
+                ALUSrcA   = 2'b10;
+                ALUSrcB   = 2'b00;
+                ALUOp     = 2'b10;
+            end
+            ALUWB: begin                
+                ResultSrc = 2'b00;
+                RegWrite  = 1'b1;
+            end
+            EXECUTEI: begin             
+                ALUSrcA   = 2'b10;
+                ALUSrcB   = 2'b01;
+                ALUOp     = 2'b10;
+            end
+            JAL: begin                 
+                ALUSrcA   = 2'b01;
+                ALUSrcB   = 2'b10;
+                ResultSrc = 2'b00;
+                PCUpdate  = 1'b1;
+            end
+            BEQ: begin                  
+                ALUSrcA   = 2'b10;
+                ALUSrcB   = 2'b00;
+                ALUOp     = 2'b01;
+                ResultSrc = 2'b00;
+                Branch    = 1'b1;
+            end
             default: ;                  // keep the defaults
         endcase
     end
