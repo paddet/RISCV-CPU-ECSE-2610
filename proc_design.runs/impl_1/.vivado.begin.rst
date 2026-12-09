@@ -3,3 +3,8 @@
     <Process Command="vivado" Owner="theo" Host="stinkpad" Pid="165335" HostCore="8" HostMemory="16078816">
     </Process>
 </ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="theo" Host="stinkpad" Pid="185544" HostCore="8" HostMemory="16078816">
+    </Process>
+</ProcessHandle>

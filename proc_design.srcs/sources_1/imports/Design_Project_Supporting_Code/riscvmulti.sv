@@ -123,11 +123,10 @@ module datapath (
 );
 
 
-    logic [31:0] PCNext;
     logic [31:0] OldPC;
     logic [31:0] Data;
     logic [31:0] A;
-    logic [31:0] ImmEx;
+    logic [31:0] ImmExt;
     logic [31:0] SrcA;
     logic [31:0] SrcB;
     logic [31:0] ALUResult;
@@ -138,11 +137,11 @@ module datapath (
         .clk(clk),
         .rst(reset),
         .en(PCWrite),
-        .d(PCNext),
+        .d(Result),
         .q(PC)
     );
     
-    mux2 PCAdrMux (
+    mux2 #(32) PCAdrMux (
         .d0(PC),
         .d1(Result),
         .s(AdrSrc),
@@ -168,7 +167,7 @@ module datapath (
     register #(32) ReadDataDataRegister (
         .clk(clk),
         .rst(reset),
-        .en(1),
+        .en(1'b1),
         .d(ReadData),
         .q(Data)
     );
@@ -209,7 +208,7 @@ module datapath (
         .d(rd2IM),
         .q(WriteData)
     );
-    
+        
     
     mux3 #(32) SrcAMux (
         .d0(PC),
@@ -222,23 +221,23 @@ module datapath (
     mux3 #(32) SrcBMux (
         .d0(WriteData),
         .d1(ImmExt),
-        .d2(4),
+        .d2(32'd4),
         .s(ALUSrcB),
         .y(SrcB)
     );
     
     alu alu (
-    .a(SrcA), 
-    .b(SrcB),
-    .alucontrol(ALUControl),
-    .result(ALUResult),
-    .zero(Zero)
+        .a(SrcA), 
+        .b(SrcB),
+        .alucontrol(ALUControl),
+        .result(ALUResult),
+        .zero(Zero)
     );
     
     register #(32) ALUReg (
         .clk(clk),
         .rst(reset),
-        .en(1),
+        .en(1'b1),
         .d(ALUResult),
         .q(ALUOut)
     );

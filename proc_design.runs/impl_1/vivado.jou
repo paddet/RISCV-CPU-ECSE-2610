@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Dec  9 12:29:06 2026
+# Process ID         : 185604
+# Current directory  : /home/theo/code/RISCV-CPU-ECSE-2610/proc_design.runs/impl_1
+# Command line       : vivado -log board_top.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source board_top.tcl -notrace
+# Log file           : /home/theo/code/RISCV-CPU-ECSE-2610/proc_design.runs/impl_1/board_top.vdi
+# Journal file       : /home/theo/code/RISCV-CPU-ECSE-2610/proc_design.runs/impl_1/vivado.jou
+# Running On         : stinkpad
+# Platform           : Gentoo
+# Operating System   : Gentoo Linux
+# Processor Detail   : Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz
+# CPU Frequency      : 3590.759 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 16464 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 25054 MB
+# Available Virtual  : 19508 MB
+#-----------------------------------------------------------
+source board_top.tcl -notrace
