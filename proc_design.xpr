@@ -75,55 +75,77 @@
   <FileSets Version="1" Minor="32">
     <FileSet Name="sources_1" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
       <Filter Type="Srcs"/>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/adder.sv">
+      <File Path="$PSRCDIR/sources_1/new/char.sv">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/adder.sv"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/char7seg.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/controller.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/controller.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/alu.sv">
+      <File Path="$PSRCDIR/sources_1/new/debounce.sv">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/alu.sv"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/display_mux.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mem.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mem.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/extend.sv">
+      <File Path="$PSRCDIR/sources_1/new/refresh_counter.sv">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/extend.sv"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/riscvmulti.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/riscvmulti.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mux2.sv">
+      <File Path="$PSRCDIR/sources_1/new/sync2.sv">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mux2.sv"/>
-          <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mux3.sv">
+      <File Path="$PSRCDIR/sources_1/new/tick_gen.sv">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mux3.sv"/>
-          <Attr Name="ImportTime" Val="1795014676"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/riscvsingle.sv">
-        <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/riscvsingle.sv"/>
-          <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -138,30 +160,50 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/controller.sv">
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/adder.sv">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/controller.sv"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/adder.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/riscvmulti.sv">
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/alu.sv">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/riscvmulti.sv"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/alu.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mem.sv">
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/extend.sv">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mem.sv"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/extend.sv"/>
+          <Attr Name="ImportTime" Val="1795014676"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mux2.sv">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mux2.sv"/>
+          <Attr Name="ImportTime" Val="1795014676"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mux3.sv">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mux3.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
