@@ -123,11 +123,10 @@ module datapath (
 );
 
 
-    logic [31:0] PCNext;
     logic [31:0] OldPC;
     logic [31:0] Data;
     logic [31:0] A;
-    logic [31:0] ImmEx;
+    logic [31:0] ImmExt;
     logic [31:0] SrcA;
     logic [31:0] SrcB;
     logic [31:0] ALUResult;
@@ -138,7 +137,7 @@ module datapath (
         .clk(clk),
         .rst(reset),
         .en(PCWrite),
-        .d(PCNext),
+        .d(Result),
         .q(PC)
     );
     
