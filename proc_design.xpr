@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="72" Path="C:/Users/Adao/Documents/RISCV-CPU-ECSE-2610/proc_design.xpr">
+<Project Product="Vivado" Version="7" Minor="72" Path="/home/theo/code/RISCV-CPU-ECSE-2610/proc_design.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="504623abe89c466f9aa65836ffa300d0"/>
@@ -121,7 +121,20 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+<<<<<<< HEAD
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/controller.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/controller.sv"/>
+          <Attr Name="ImportTime" Val="1795014676"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/extend.sv">
+=======
       <File Path="$PSRCDIR/sources_1/new/refresh_counter.sv">
+>>>>>>> 42d5c03d62460877dcb2f69fe9112e98ee695287
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -137,7 +150,20 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+<<<<<<< HEAD
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mem.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mem.sv"/>
+          <Attr Name="ImportTime" Val="1795014676"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mux2.sv">
+=======
       <File Path="$PSRCDIR/sources_1/new/sync2.sv">
+>>>>>>> 42d5c03d62460877dcb2f69fe9112e98ee695287
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -146,6 +172,65 @@
       </File>
       <File Path="$PSRCDIR/sources_1/new/tick_gen.sv">
         <FileInfo>
+<<<<<<< HEAD
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mux3.sv"/>
+          <Attr Name="ImportTime" Val="1795014676"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Lab_8_Supporting_Code/ram_sp.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../.local/share/vivado/lab8/lab8.srcs/sources_1/imports/sources_1/imports/Lab_8_Supporting_Code/ram_sp.sv"/>
+          <Attr Name="ImportTime" Val="1794319811"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Lab_8_Supporting_Code/regfile.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../.local/share/vivado/lab8/lab8.srcs/sources_1/imports/sources_1/imports/Lab_8_Supporting_Code/regfile.sv"/>
+          <Attr Name="ImportTime" Val="1794319818"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab6/register.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../.local/share/vivado/lab6/lab6.srcs/sources_1/imports/lab6/register.sv"/>
+          <Attr Name="ImportTime" Val="1791142319"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/riscvmulti.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/riscvmulti.sv"/>
+          <Attr Name="ImportTime" Val="1795014676"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/riscvsingle.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/riscvsingle.sv"/>
+          <Attr Name="ImportTime" Val="1795014676"/>
+=======
+>>>>>>> 42d5c03d62460877dcb2f69fe9112e98ee695287
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/Lab_8_Supporting_Code/rom_imem.sv">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../.local/share/vivado/lab8/lab8.srcs/sources_1/imports/sources_1/imports/Lab_8_Supporting_Code/rom_imem.sv"/>
+          <Attr Name="ImportTime" Val="1794319825"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -160,6 +245,8 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+<<<<<<< HEAD
+=======
       <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/adder.sv">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
@@ -210,6 +297,7 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+>>>>>>> 42d5c03d62460877dcb2f69fe9112e98ee695287
       <File Path="$PSRCDIR/sources_1/new/riscvtest.hex">
         <FileInfo SFType="MEM">
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -235,18 +323,8 @@
     </FileSet>
     <FileSet Name="sim_1" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_1" RelGenDir="$PGENDIR/sim_1">
       <Filter Type="Srcs"/>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/controller_tb.sv">
-        <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/controller_tb.sv"/>
-          <Attr Name="ImportTime" Val="1795014676"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/riscv_tb.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/riscv_tb.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -254,10 +332,19 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/Design_Project_Supporting_Code/controller.tv"/>
+      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/controller_tb.sv">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/controller_tb.sv"/>
+          <Attr Name="ImportTime" Val="1795014676"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
-        <Option Name="TopModule" Val="controller_tb"/>
+        <Option Name="TopModule" Val="riscv_tb"/>
         <Option Name="TopLib" Val="xil_defaultlib"/>
         <Option Name="TransportPathDelay" Val="0"/>
         <Option Name="TransportIntDelay" Val="0"/>
@@ -299,11 +386,14 @@
     <Simulator Name="Questa">
       <Option Name="Description" Val="Questa Advanced Simulator"/>
     </Simulator>
+    <Simulator Name="Xcelium">
+      <Option Name="Description" Val="Xcelium Parallel Simulator"/>
+    </Simulator>
+    <Simulator Name="VCS">
+      <Option Name="Description" Val="Verilog Compiler Simulator (VCS)"/>
+    </Simulator>
     <Simulator Name="Riviera">
       <Option Name="Description" Val="Riviera-PRO Simulator"/>
-    </Simulator>
-    <Simulator Name="ActiveHDL">
-      <Option Name="Description" Val="Active-HDL Simulator"/>
     </Simulator>
   </Simulators>
   <Runs Version="1" Minor="22">
