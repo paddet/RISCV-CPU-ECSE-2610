@@ -121,7 +121,6 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-<<<<<<< HEAD
       <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/controller.sv">
         <FileInfo>
           <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/controller.sv"/>
@@ -131,10 +130,7 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/extend.sv">
-=======
       <File Path="$PSRCDIR/sources_1/new/refresh_counter.sv">
->>>>>>> 42d5c03d62460877dcb2f69fe9112e98ee695287
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -150,7 +146,6 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-<<<<<<< HEAD
       <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mem.sv">
         <FileInfo>
           <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mem.sv"/>
@@ -160,10 +155,7 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/mux2.sv">
-=======
       <File Path="$PSRCDIR/sources_1/new/sync2.sv">
->>>>>>> 42d5c03d62460877dcb2f69fe9112e98ee695287
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -172,7 +164,6 @@
       </File>
       <File Path="$PSRCDIR/sources_1/new/tick_gen.sv">
         <FileInfo>
-<<<<<<< HEAD
           <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/mux3.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -220,8 +211,6 @@
         <FileInfo>
           <Attr Name="ImportPath" Val="$PPRDIR/Design_Project_Supporting_Code/riscvsingle.sv"/>
           <Attr Name="ImportTime" Val="1795014676"/>
-=======
->>>>>>> 42d5c03d62460877dcb2f69fe9112e98ee695287
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -245,8 +234,6 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-<<<<<<< HEAD
-=======
       <File Path="$PSRCDIR/sources_1/imports/Design_Project_Supporting_Code/adder.sv">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
@@ -297,7 +284,6 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
->>>>>>> 42d5c03d62460877dcb2f69fe9112e98ee695287
       <File Path="$PSRCDIR/sources_1/new/riscvtest.hex">
         <FileInfo SFType="MEM">
           <Attr Name="UsedIn" Val="synthesis"/>
