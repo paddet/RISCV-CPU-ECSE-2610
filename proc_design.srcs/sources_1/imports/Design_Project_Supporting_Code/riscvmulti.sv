@@ -123,6 +123,7 @@ module datapath (
 );
 
 
+    logic [31:0] PCNext;
     logic [31:0] OldPC;
     logic [31:0] Data;
     logic [31:0] A;
@@ -182,9 +183,15 @@ module datapath (
         .a1(Instr[19:15]), 
         .a2(Instr[24:20]),     
         .a3(Instr[11:7]),          
-        .wd3(PCNext),  
+        .wd3(Result),  
         .rd1(rd1IM), 
         .rd2(rd2IM)   
+    );
+    
+    extend extend(
+        .instr(Instr[31:7]),
+        .immsrc(ImmSrc),
+        .immext(ImmExt)
     );
     
     register #(32) RD1A (
@@ -217,7 +224,7 @@ module datapath (
         .d1(ImmExt),
         .d2(4),
         .s(ALUSrcB),
-        .y(SrcA)
+        .y(SrcB)
     );
     
     alu alu (
@@ -231,7 +238,7 @@ module datapath (
     register #(32) ALUReg (
         .clk(clk),
         .rst(reset),
-        .en(1'b1),
+        .en(1),
         .d(ALUResult),
         .q(ALUOut)
     );

@@ -35,9 +35,9 @@ module riscv_tb;
         .WriteData (WriteData),
         .DataAdr   (DataAdr),
         .MemWrite  (MemWrite),
-        .PC        (PC),
-        .Instr     (Instr),             // Added by Akhil
-        .ReadData  (ReadData)           // Added by Akhil
+        .PC        (PC)
+        //.Instr     (Instr),             // Added by Akhil
+        //.ReadData  (ReadData)           // Added by Akhil
     );
 
     // ---------------- reset: held for the first two clock cycles ----------------

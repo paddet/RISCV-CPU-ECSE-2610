@@ -5,24 +5,27 @@ Running: /home/theo/apps/vivado/2026.1/Vivado/bin/unwrapped/lnx64.o/xelab --incr
 INFO: [XSIM 43-3493] Using 8 slave threads.
 Starting static elaboration
 Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'en' [/home/theo/code/RISCV-CPU-ECSE-2610/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/riscvmulti.sv:171]
+WARNING: [VRFC 10-3091] actual bit length 1 differs from formal bit length 32 for port 'immext' [/home/theo/code/RISCV-CPU-ECSE-2610/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/riscvmulti.sv:194]
+WARNING: [VRFC 10-3091] actual bit length 1 differs from formal bit length 32 for port 'd1' [/home/theo/code/RISCV-CPU-ECSE-2610/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/riscvmulti.sv:224]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 1 for port 'en' [/home/theo/code/RISCV-CPU-ECSE-2610/proc_design.srcs/sources_1/imports/Design_Project_Supporting_Code/riscvmulti.sv:241]
 Completed static elaboration
 Starting simulation data flow analysis
 Completed simulation data flow analysis
 Time Resolution for simulation is 1ps
-Compiling module xil_defaultlib.maindec
+Compiling module xil_defaultlib.mainfsm
 Compiling module xil_defaultlib.aludec
-Compiling module xil_defaultlib.lcontroller
+Compiling module xil_defaultlib.instrdec
+Compiling module xil_defaultlib.controller
 Compiling module xil_defaultlib.register(W=32)
-Compiling module xil_defaultlib.adder
 Compiling module xil_defaultlib.mux2
 Compiling module xil_defaultlib.regfile
 Compiling module xil_defaultlib.extend
+Compiling module xil_defaultlib.mux3
 Compiling module xil_defaultlib.alu
-Compiling module xil_defaultlib.mux4
 Compiling module xil_defaultlib.datapath
-Compiling module xil_defaultlib.riscvsingle
-Compiling module xil_defaultlib.rom_imem(FILE="riscvtest.hex")
-Compiling module xil_defaultlib.ram_sp(AW=6,DW=32)
+Compiling module xil_defaultlib.riscvmulti
+Compiling module xil_defaultlib.mem
 Compiling module xil_defaultlib.top
 Compiling module xil_defaultlib.riscv_tb
 Compiling module xil_defaultlib.glbl
